@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5 #Setup using the uv version
+      - run: uv sync
+      - name: Lint
+        run: uv run ruff check . #Linting and formating using ruff
+      - name: Format check
+        run: uv run ruff format --check .
+      - name: Tests
+        # Integration tests that need KiCad symbol libraries skip themselves.
+        run: uv run pytest -q

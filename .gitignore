@@ -5,6 +5,27 @@ build/
 dist/
 wheels/
 *.egg-info
+.pytest_cache
+.ruff_cache
 
 # Virtual environments
 .venv
+
+# Secrets
+.env
+
+# Vendored KiCad symbol libraries (cloned via scripts/setup_symbols.sh, ~50MB)
+vendor/
+
+# Generated designs / engine scratch
+workspace/
+docs
+
+# skidl run artifacts (ERC reports + logs), in case one escapes the workspace
+*.erc
+*.log
+
+# Node (future apps/studio)
+node_modules/
+
+

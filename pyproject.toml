@@ -1,7 +1,21 @@
-[project]
-name = "volta"
-version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
-requires-python = ">=3.12"
-dependencies = []
+# Monorepo root — a uv *workspace* (virtual root, not itself a package).
+# Members live under packages/*. Shared dev tooling and lint/test config live here.
+
+[tool.uv.workspace]
+members = ["packages/engine"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6.0",
+    "pytest>=8.0",
+]
+
+[tool.ruff]
+line-length = 90
+src = ["packages/engine/src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages/engine/tests"]
